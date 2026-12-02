@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ಸೆಮಾಂಟ್ರಿಸ್ – ಕನ್ನಡ ಪದ ಆಟ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--tx:#1b2233;--mut:#6b7488;--ac:#3b6cf6;--hit:#ffe08a;--bad:#e5484d;--ok:#16a34a;--bd:#d8deea;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1420;--card:#1a2133;--tx:#e8ecf6;--mut:#93a0ba;--ac:#6f93ff;--hit:#6b5410;--bd:#2c3650}}
+:root[data-theme="dark"]{--bg:#0f1420;--card:#1a2133;--tx:#e8ecf6;--mut:#93a0ba;--ac:#6f93ff;--hit:#6b5410;--bd:#2c3650}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:'Noto Sans Kannada',system-ui,sans-serif}
+.app{max-width:480px;margin:0 auto;padding:12px}
+h1{font-size:20px;margin:4px 0 8px;text-align:center}
+.top{display:flex;justify-content:space-between;font-weight:600;font-size:15px;margin-bottom:6px}
+.bar{height:6px;background:var(--bd);border-radius:4px;overflow:hidden;margin-bottom:8px}
+.bar i{display:block;height:100%;width:100%;background:var(--ac)}
+.stack{display:flex;flex-direction:column-reverse;gap:4px;height:430px;border:2px solid var(--bd);border-radius:12px;padding:6px;background:var(--card);position:relative;overflow:hidden}
+.stack:after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--bad);opacity:.6}
+.w{flex:0 0 auto;height:38px;line-height:38px;text-align:center;border-radius:8px;background:var(--bg);border:1px solid var(--bd);font-size:18px;transition:.2s}
+.w.t{background:var(--hit);border-color:#e6b800;font-weight:700;transform:scale(1.02)}
+.w.out{opacity:0;transform:scale(.8)}
+.msg{min-height:40px;margin:8px 0;font-size:14px;color:var(--mut);text-align:center}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.row{display:flex;gap:8px}
+input{flex:1;font:inherit;font-size:18px;padding:10px;border-radius:10px;border:2px solid var(--bd);background:var(--card);color:var(--tx);min-width:0}
+button{font:inherit;font-weight:600;padding:10px 16px;border:0;border-radius:10px;background:var(--ac);color:#fff}
+.ov{position:absolute;inset:0;background:rgba(10,15,30,.85);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;z-index:5}
+.chips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.chips button{font-size:17px;padding:12px 8px;background:var(--card);color:var(--tx);border:2px solid var(--ac)}
+.chips button:active{background:var(--ac);color:#fff}
+.help{font-size:12px;color:var(--mut);text-align:center;margin-top:8px}
+:root:root:root{--bg:#070b24;--card:#0d1233;--tx:#eaf0ff;--mut:#8f9bd1;--ac:#4d7cff;--bd:#1f2a66}
+html,body{background:radial-gradient(120% 80% at 50% 0%,#18237a 0%,#070b24 60%) fixed;min-height:100%}
+h1{font-size:15px;letter-spacing:.12em;color:var(--mut);font-weight:600}
+.top{font-size:14px;color:var(--mut)}.top b{color:#fff;font-size:22px}
+.bar{height:4px;background:#141c4d}.bar i{background:linear-gradient(90deg,#4d7cff,#b46bff)}
+.stack{background:rgba(13,18,51,.6);border:1px solid var(--bd);border-radius:16px}
+.stack.warn{border-color:#ff4d6d;box-shadow:inset 0 0 24px rgba(255,77,109,.45)}
+.stack:after{background:#ff4d6d;box-shadow:0 0 10px #ff4d6d;opacity:.9}
+.w{border:0;border-radius:10px;color:#fff;font-weight:600;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.w.c0{background:linear-gradient(#3d6bff,#2a4fd6)}
+.w.c1{background:linear-gradient(#9a5bff,#6d3bd6)}
+.w.c2{background:linear-gradient(#18c8c0,#0e9a9a)}
+.w.c3{background:linear-gradient(#ff5d8f,#d63a6d)}
+.w.t{background:linear-gradient(#ffe36a,#ffa63d);color:#201300;transform:none;animation:pl 1s ease-in-out infinite}
+@keyframes pl{0%,100%{box-shadow:0 0 14px rgba(255,200,70,.7)}50%{box-shadow:0 0 30px rgba(255,200,70,1)}}
+.w.out{opacity:0}
+.msg{background:#0d1233;border:1px solid var(--bd);border-radius:999px;padding:10px 16px;min-height:0;color:#c9d3ff;margin:10px 0;font-size:14px}
+.msg.ok{color:#5dffa8}.msg.bad{color:#ff8fa3}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.chips button{border-radius:999px;border:1px solid #3b4fd0;background:#121a4d;color:#fff;padding:10px 16px;font-size:16px}
+.chips button:active{background:#4d7cff}
+.help{color:#6f7bb0}
+.ghost{background:transparent;border:1px solid #3b4fd0;color:#fff;padding:6px 12px;border-radius:999px;font-size:14px}
+.back{margin-bottom:4px}
+.chips a{border-radius:999px;border:1px solid #3b4fd0;background:#121a4d;color:#fff;padding:12px 18px;font-size:16px;font-weight:600;text-decoration:none;display:inline-block}
+#hub .chips button{padding:12px 18px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="app" id="hub"><h1>🎮 GAMES</h1>
+<div id="l1"><div class="msg" style="text-align:center">ಭಾಷೆ ಆಯ್ಕೆ ಮಾಡಿ / Choose language</div><div class="chips"><button onclick="lng('kn')">ಕನ್ನಡ</button><button onclick="lng('en')">English</button></div></div>
+<div id="l2" style="display:none"><div class="msg" id="hm" style="text-align:center"></div><div class="chips" id="gl"></div><div style="text-align:center;margin-top:14px"><button class="ghost" onclick="lng(null)">← ಭಾಷೆ / Language</button></div></div></div>
+<div class="app" id="sem" style="display:none">
+<button class="ghost back" onclick="home()">←</button><h1>ಸೆಮಾಂಟ್ರಿಸ್ – ಕನ್ನಡ</h1>
+<div class="top"><span>ಅಂಕ: <b id="sc">0</b></span><span>ಉತ್ತಮ: <b id="hi">0</b></span></div>
+<div class="bar"><i id="tm"></i></div>
+<div class="stack" id="st"><div class="ov" id="ov"></div></div>
+<div class="msg" id="msg">ಒಂದು ಸುಳಿವನ್ನು ಒತ್ತಿ</div>
+<div class="chips" id="ch"></div>
+<div class="help">ಹಳದಿ ಪದಕ್ಕೆ ಹೆಚ್ಚು ಹೊಂದುವ ಸುಳಿವನ್ನು ಒತ್ತಿ. ಪದಗಳು ಮೇಲಿನ ಗೆರೆ ತಲುಪಿದರೆ ಆಟ ಮುಗಿಯುತ್ತದೆ.</div>
+</div>
+<div class="app" id="rps" style="display:none"><button class="ghost back" onclick="home()">←</button><h1>ಕಲ್ಲು – ಕಾಗದ – ಕತ್ತರಿ</h1>
+<div class="top"><span>ನೀವು: <b id="rs1">0</b></span><span>ಕಂಪ್ಯೂಟರ್: <b id="rs2">0</b></span></div>
+<div class="msg" id="rm" style="text-align:center;font-size:40px;line-height:1.5;border-radius:20px">✊ &nbsp;vs&nbsp; ✊</div><div class="msg" id="rt" style="text-align:center">ಆಯ್ಕೆ ಮಾಡಿ</div>
+<div class="chips"><button onclick="rp(0)">✊ ಕಲ್ಲು</button><button onclick="rp(1)">✋ ಕಾಗದ</button><button onclick="rp(2)">✌️ ಕತ್ತರಿ</button></div></div>
+<div class="app" id="qd" style="display:none"><button class="ghost back" onclick="home()">←</button><h1>ಕ್ವಿಕ್ ಡ್ರಾ</h1>
+<div class="top"><span>ಅಂಕ: <b id="qs">0</b></span><span>⏱ <b id="qtm">20</b></span></div>
+<div class="msg" id="qm" style="text-align:center;font-size:18px"></div>
+<canvas id="cv" width="440" height="330" style="width:100%;background:#fff;border-radius:14px;touch-action:none"></canvas>
+<div class="chips" id="qc" style="margin-top:10px"></div></div>
+<script>
+const C=[
+{n:"ಪ್ರಾಣಿ",w:["ಆನೆ","ಹುಲಿ","ಸಿಂಹ","ನಾಯಿ","ಬೆಕ್ಕು","ಹಸು","ಕುದುರೆ","ಜಿಂಕೆ","ಮಂಗ","ಕರಡಿ"],k:["animal","animals","ಜೀವಿ","ಮೃಗ"]},
+{n:"ಹಣ್ಣು",w:["ಮಾವು","ಬಾಳೆ","ಸೇಬು","ದ್ರಾಕ್ಷಿ","ಕಿತ್ತಳೆ","ಪೇರಲೆ","ಹಲಸು","ಕಲ್ಲಂಗಡಿ","ದಾಳಿಂಬೆ"],k:["fruit","fruits","ಫಲ","ಸಿಹಿ"]},
+{n:"ಆಹಾರ",w:["ಅನ್ನ","ದೋಸೆ","ಇಡ್ಲಿ","ಸಾರು","ಚಪಾತಿ","ಉಪ್ಪಿಟ್ಟು","ಪಾಯಸ","ಮೊಸರು","ರೊಟ್ಟಿ","ಹಾಲು"],k:["food","ಊಟ","ತಿಂಡಿ","ಹಸಿವು","ಅಡುಗೆ","ರುಚಿ"]},
+{n:"ಶಾಲೆ",w:["ಶಿಕ್ಷಕ","ವಿದ್ಯಾರ್ಥಿ","ಪುಸ್ತಕ","ಪೆನ್ನು","ತರಗತಿ","ಪರೀಕ್ಷೆ","ಬೋರ್ಡ್","ಪಾಠ","ಬ್ಯಾಗ್"],k:["school","ಓದು","ವಿದ್ಯೆ","ಶಿಕ್ಷಣ","study","teacher"]},
+{n:"ತಂತ್ರಜ್ಞಾನ",w:["ಕಂಪ್ಯೂಟರ್","ಮೊಬೈಲ್","ಇಂಟರ್ನೆಟ್","ಕೀಬೋರ್ಡ್","ಮೌಸ್","ಪ್ರೋಗ್ರಾಂ","ರೋಬೋಟ್","ಡೇಟಾ","ಆಪ್"],k:["computer","tech","ai","ಯಂತ್ರ","ವಿದ್ಯುತ್","ಕೋಡ್"]},
+{n:"ಪ್ರಕೃತಿ",w:["ಮರ","ಹೂವು","ನದಿ","ಬೆಟ್ಟ","ಸಮುದ್ರ","ಮಳೆ","ಗಾಳಿ","ಕಾಡು","ಸೂರ್ಯ","ಚಂದ್ರ"],k:["nature","ನೀರು","ಆಕಾಶ","ಭೂಮಿ","ಹಸಿರು"]},
+{n:"ಕುಟುಂಬ",w:["ಅಪ್ಪ","ಅಮ್ಮ","ಅಣ್ಣ","ತಂಗಿ","ಅಜ್ಜಿ","ತಾತ","ಮಾವ","ಅತ್ತೆ"],k:["family","ಮನೆ","ಸಂಬಂಧ","ಬಂಧು"]},
+{n:"ಸಾರಿಗೆ",w:["ಬಸ್ಸು","ರೈಲು","ವಿಮಾನ","ಕಾರು","ಸೈಕಲ್","ಹಡಗು","ಆಟೋ","ರಸ್ತೆ"],k:["travel","vehicle","ಪ್ರಯಾಣ","ವಾಹನ","ಚಕ್ರ"]},
+{n:"ಕ್ರೀಡೆ",w:["ಕ್ರಿಕೆಟ್","ಫುಟ್ಬಾಲ್","ಕಬಡ್ಡಿ","ಬ್ಯಾಟ್","ಚೆಂಡು","ಆಟ","ಗೆಲುವು","ಓಟ"],k:["sport","sports","game","ಮೈದಾನ","ತಂಡ"]},
+{n:"ವೃತ್ತಿ",w:["ವೈದ್ಯ","ಇಂಜಿನಿಯರ್","ರೈತ","ಪೊಲೀಸ್","ಚಾಲಕ","ವಕೀಲ","ಅಡುಗೆಯವ"],k:["job","work","ಕೆಲಸ","ವೃತ್ತಿ","ಸಂಬಳ"]},
+{n:"ದೇಹ",w:["ಕೈ","ಕಾಲು","ಕಣ್ಣು","ಮೂಗು","ಕಿವಿ","ಬಾಯಿ","ತಲೆ","ಹೃದಯ"],k:["body","ಅಂಗ","ಆರೋಗ್ಯ","health"]},
+{n:"ಬಣ್ಣ",w:["ಕೆಂಪು","ಹಳದಿ","ನೀಲಿ","ಹಸಿರು","ಬಿಳಿ","ಕಪ್ಪು"],k:["colour","color","ಚಿತ್ರ","ಕಲೆ"]}
+];
+// related category pairs (indices)
+const R=[[0,5],[1,2],[1,5],[3,4],[3,9],[8,10],[9,7],[5,11],[6,2],[4,9]];
+const rel=(a,b)=>R.some(([x,y])=>(x==a&&y==b)||(x==b&&y==a));
+const cat={};C.forEach((c,i)=>c.w.forEach(w=>cat[w]=i));
+const all=Object.keys(cat);
+function clueCats(q){
+  const s=new Set();
+  C.forEach((c,i)=>{
+    if(c.n==q||c.k.includes(q)||c.w.includes(q)) s.add(i);
+    else if(q.length>=2&&(c.w.some(w=>w.startsWith(q)||q.startsWith(w))||c.k.some(k=>k.length>=2&&q.startsWith(k)))) s.add(i);
+  });
+  return s;
+}
+function noise(w){let h=0;for(const ch of w)h=(h*31+ch.charCodeAt(0))%9;return h}
+function score(cs,w){
+  const c=cat[w];
+  if(cs.has(c)) return 100+noise(w);
+  for(const x of cs) if(rel(x,c)) return 50+noise(w);
+  return noise(w);
+}
+const MAX=10;
+let stack=[],target=null,sc=0,hi=+(localStorage.getItem?.("kn_hi")||0),timer=null,over=false;
+const $=id=>document.getElementById(id);
+function safeGet(){try{return +localStorage.getItem("kn_hi")||0}catch(e){return 0}}
+function safeSet(v){try{localStorage.setItem("kn_hi",v)}catch(e){}}
+hi=safeGet();$("hi").textContent=hi;
+function speed(){return Math.max(5000,11000-sc*40)}
+function addWord(){
+  const pool=all.filter(w=>!stack.includes(w));
+  stack.push(pool[Math.floor(Math.random()*pool.length)]);
+  if(!stack.includes(target)||target===null) target=stack[Math.floor(Math.random()*stack.length)];
+  render();
+  if(stack.length>=MAX) end();
+}
+function render(){
+  const st=$("st");[...st.querySelectorAll(".w")].forEach(e=>e.remove());st.classList.toggle("warn",stack.length>=8);
+  stack.forEach(w=>{const d=document.createElement("div");d.className="w c"+(noise(w)%4)+(w===target?" t":"");d.textContent=w;st.appendChild(d)});
+  $("sc").textContent=sc;
+  if(target!==lastT){lastT=target;buildChips()}
+}
+let lastT=null;
+function buildChips(){
+  const ch=$("ch");ch.innerHTML="";
+  if(!target)return;
+  const tc=cat[target],sh=a=>a.sort(()=>Math.random()-.5);
+  const idx=C.map((c,i)=>i).filter(i=>i!==tc);
+  const rl=idx.filter(i=>rel(i,tc)).slice(0,1);
+  const oth=sh(idx.filter(i=>!rl.includes(i))).slice(0,3);
+  const opts=[C[tc].n,...rl.map(i=>C[i].n),...oth.map(i=>C[i].n),...sh(C[tc].w.filter(w=>w!==target)).slice(0,2)];
+  sh(opts).forEach(o=>{const b=document.createElement("button");b.textContent=o;b.onclick=()=>submit(o.toLowerCase());ch.appendChild(b)});
+}
+function tick(){
+  clearInterval(timer);
+  const b=$("tm");b.style.transition="none";b.style.width="100%";
+  void b.offsetWidth;b.style.transition="width "+speed()+"ms linear";b.style.width="0%";
+  timer=setInterval(()=>{if(!over){addWord();tick()}},speed());
+}
+function say(t,c){const m=$("msg");m.textContent=t;m.className="msg "+(c||"")}
+function submit(q){
+  if(over||!q)return;
+  if(q===target){say("ಅದೇ ಪದ ಬರೆಯಬಾರದು! ಬೇರೆ ಸುಳಿವು ಕೊಡಿ","bad");return}
+  const cs=clueCats(q);
+  if(!cs.size){say("“"+q+"” ಈ ಆಟದ ಪದಕೋಶದಲ್ಲಿ ಇಲ್ಲ. ಬೇರೆ ಪದ ಪ್ರಯತ್ನಿಸಿ","bad");return}
+  const ranked=[...stack].sort((a,b)=>score(cs,b)-score(cs,a));
+  const ts=score(cs,target),rank=ranked.indexOf(target);
+  if(rank<=1&&ts>=50){
+    const extra=stack.filter(w=>w!==target&&score(cs,w)>=100);
+    const gone=[target,...extra];
+    sc+=10+extra.length*5;
+    say("ಸರಿ! +"+(10+extra.length*5)+(extra.length?" (ಜೊತೆಗೆ "+extra.join(", ")+")":""),"ok");
+    stack=stack.filter(w=>!gone.includes(w));
+    target=stack.length?stack[Math.floor(Math.random()*stack.length)]:null;
+    if(!stack.length)addWord();else render();
+    if(sc>hi){hi=sc;safeSet(hi);$("hi").textContent=hi}
+    tick();
+  }else{
+    say("AI ಆಯ್ದ ಪದ: “"+ranked[0]+"”. ನಿಮ್ಮ ಗುರಿ ಅಲ್ಲ – ಇನ್ನೊಂದು ಸುಳಿವು ಕೊಡಿ","bad");
+    addWord();
+  }
+}
+function end(){
+  over=true;clearInterval(timer);
+  const o=$("ov");o.style.display="flex";
+  o.innerHTML='<div style="font-size:24px;font-weight:700">ಆಟ ಮುಗಿಯಿತು</div><div>ನಿಮ್ಮ ಅಂಕ: '+sc+'</div><button id="rs">ಮತ್ತೆ ಆಡಿ</button>';
+  $("rs").onclick=start;
+}
+function start(){
+  over=false;sc=0;stack=[];target=null;$("ov").style.display="none";
+  for(let i=0;i<4;i++)addWord();
+  say("ಒಂದು ಸುಳಿವನ್ನು ಒತ್ತಿ");tick();
+}
+const U={sem:"https://research.google.com/semantris/",rps:"https://www.google.com/search?q=rock+paper+scissors",qd:"https://quickdraw.withgoogle.com/"};
+const G=[["sem","ಸೆಮಾಂಟ್ರಿಸ್","Semantris"],["rps","ಕಲ್ಲು-ಕಾಗದ-ಕತ್ತರಿ","Rock Paper Scissors"],["qd","ಕ್ವಿಕ್ ಡ್ರಾ","Quick Draw"]];
+function show(id){["hub","sem","rps","qd"].forEach(x=>$(x).style.display=x===id?"block":"none")}
+function lng(l){
+  $("l1").style.display=l?"none":"block";$("l2").style.display=l?"block":"none";
+  if(!l)return;
+  $("hm").textContent=l=="kn"?"ಆಟ ಆಯ್ಕೆ ಮಾಡಿ":"Pick a game (the original Google game opens in a new tab)";
+  const g=$("gl");g.innerHTML="";
+  G.forEach(([id,k,e])=>{let x;
+    if(l=="kn"){x=document.createElement("button");x.onclick=()=>go(id)}
+    else{x=document.createElement("a");x.href=U[id];x.target="_blank";x.rel="noopener"}
+    x.textContent=l=="kn"?k:e;g.appendChild(x)});
+}
+function go(id){show(id);if(id=="sem")start();if(id=="qd"){qsc=0;$("qs").textContent=0;qnext()}}
+function home(){over=true;clearInterval(timer);clearInterval(qt);qa=false;show("hub");lng(null)}
+// Rock Paper Scissors
+let ra=0,rb=0;const RE=["✊","✋","✌️"],RN=["ಕಲ್ಲು","ಕಾಗದ","ಕತ್ತರಿ"];
+function rp(i){
+  const c=Math.floor(Math.random()*3),d=(i-c+3)%3;let t;
+  if(d==0)t="ಸಮ! 🤝";
+  else if(d==1){ra++;t="ನೀವು ಗೆದ್ದಿರಿ! 🎉 ("+RN[i]+" ಸೋಲಿಸಿತು "+RN[c]+")"}
+  else{rb++;t="ಕಂಪ್ಯೂಟರ್ ಗೆದ್ದಿತು 🤖 ("+RN[c]+" ಸೋಲಿಸಿತು "+RN[i]+")"}
+  $("rm").textContent=RE[i]+"  vs  "+RE[c];$("rt").textContent=t;$("rs1").textContent=ra;$("rs2").textContent=rb;
+}
+// Quick Draw (friend guesses)
+const QW=["ಮನೆ","ಮರ","ಹೂವು","ಸೂರ್ಯ","ಕಾರು","ಮೀನು","ಆನೆ","ಹಕ್ಕಿ","ಪುಸ್ತಕ","ಮೊಬೈಲ್","ಗಡಿಯಾರ","ಚಂದ್ರ"];
+let qw,qt,qsc=0,qa=false,qdn=false;
+const cv=$("cv"),cx=cv.getContext("2d");cx.lineWidth=4;cx.lineCap="round";cx.strokeStyle="#111";
+function qclr(){cx.fillStyle="#fff";cx.fillRect(0,0,440,330)}qclr();
+function qp(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]}
+cv.onpointerdown=e=>{if(!qa)return;qdn=true;const[x,y]=qp(e);cx.beginPath();cx.moveTo(x,y);cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(!qdn)return;const[x,y]=qp(e);cx.lineTo(x,y);cx.stroke()};
+cv.onpointerup=()=>{qdn=false};
+function qb(list){const c=$("qc");c.innerHTML="";list.forEach(([t,f])=>{const b=document.createElement("button");b.textContent=t;b.onclick=f;c.appendChild(b)})}
+function qnext(){
+  qclr();qw=QW[Math.floor(Math.random()*QW.length)];qa=true;let t=20;
+  $("qtm").textContent=t;$("qm").textContent="ಬರೆಯಿರಿ: "+qw;
+  qb([["✅ ಸಲ್ಲಿಸಿ",qend],["🗑 ಅಳಿಸಿ",qclr]]);
+  clearInterval(qt);qt=setInterval(()=>{t--;$("qtm").textContent=t;if(t<=0)qend()},1000);
+}
+let SM=null,qerr="";
+try{window.claude&&window.claude.use("sample").then(s=>{SM=s}).catch(()=>{})}catch(e){}
+const QE={"ಮನೆ":"house","ಮರ":"tree","ಹೂವು":"flower","ಸೂರ್ಯ":"sun","ಕಾರು":"car","ಮೀನು":"fish","ಆನೆ":"elephant","ಹಕ್ಕಿ":"bird","ಪುಸ್ತಕ":"book","ಮೊಬೈಲ್":"mobile phone","ಗಡಿಯಾರ":"clock","ಚಂದ್ರ":"moon"};
+async function qjudge(blob,prompt,opts){
+  if(SM){const r=await SM(prompt,opts);const m=(r.text||"").match(/\{[\s\S]*\}/);return JSON.parse(m?m[0]:"{}")}
+  const b64=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(",")[1]);f.readAsDataURL(blob)});
+  const res=await fetch("/api/check",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({word:qw,image:b64})});
+  if(!res.ok){let d="";try{d=(await res.json()).detail||""}catch(e){}throw new Error("api "+res.status+" "+d)}
+  return res.json();
+}
+async function qend(){
+  if(!qa)return;
+  clearInterval(qt);qa=false;
+  $("qm").textContent="ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ... 🤖";qb([]);
+  try{
+    const blob=await new Promise(r=>cv.toBlob(r,"image/png"));
+    const j=await qjudge(blob,"A student had 20 seconds to sketch this object: \""+qw+"\" (Kannada), meaning \""+QE[qw]+"\". Look at the attached drawing and judge it. Reply with ONLY JSON: {\"score\": integer 0-10 (0 = blank or unrelated scribble, 5 = vaguely recognisable, 10 = clearly this object), \"guess\": what the drawing looks like, in Kannada, 1-3 words, \"feedback\": one short encouraging sentence in Kannada}",{images:[blob],modelTier:"quick",cache:false});
+    const s=Math.max(0,Math.min(10,Math.round(+j.score||0)));
+    qsc+=s;$("qs").textContent=qsc;
+    $("qm").textContent="+"+s+" ಅಂಕ • AI ಗೆ ಕಂಡದ್ದು: "+(j.guess||"?")+". "+(j.feedback||"");
+    qb([["ಮುಂದಿನ ಚಿತ್ರ ▶",qnext]]);
+  }catch(e){qerr=(e&&(e.code||e.message))||"error";qfriend()}
+}
+function qfriend(){
+  $("qm").textContent="ಸ್ನೇಹಿತರೇ, ಇದು ಏನು?"+(qerr?" (AI check ✗: "+qerr+")":"");
+  const o=QW.filter(w=>w!==qw).sort(()=>Math.random()-.5).slice(0,3);o.push(qw);o.sort(()=>Math.random()-.5);
+  qb(o.map(w=>[w,()=>{
+    if(w===qw){qsc++;$("qs").textContent=qsc;$("qm").textContent="ಸರಿ! 🎉"}else{$("qm").textContent="ಇಲ್ಲ, ಉತ್ತರ: "+qw}
+    qb([["ಮುಂದಿನ ಚಿತ್ರ ▶",qnext]])}]));
+}
+</script>
+</body>
+</html>
